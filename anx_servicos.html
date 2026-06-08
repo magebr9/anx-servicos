@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANX Serviços | Precisão Industrial para o Setor Automotivo</title>
+    <meta name="description" content="Serviços de usinagem, corte a laser, dobra CNC, soldagem e ferramentaria de alta precisão. Qualidade automotiva com 27 anos de expertise da Anexo Automotiva.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#FF2D2D');
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            'anx-red': '#FF2D2D'
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --accent: #FF2D2D;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
+            font-weight: 600;
+        }
+
+        .section-header {
+            font-size: 2.75rem;
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .industrial-card {
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .industrial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-active {
+            color: #FF2D2D;
+            position: relative;
+        }
+        
+        .nav-active:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, #FF2D2D, #FF5A5A);
+        }
+
+        .service-modal {
+            animation: modalEnter 0.3s ease forwards;
+        }
+
+        @keyframes modalEnter {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .metric {
+            transition: all 0.4s ease;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #FF2D2D, #FF5A5A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .premium-shadow {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+        }
+
+        .metal-gradient {
+            background: linear-gradient(145deg, #18181b, #27251f);
+        }
+
+        .spec-table td {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #3f3f46;
+        }
+
+        .nav-scrolled {
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+        }
+
+        .gallery-img {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        box-shadow 0.3s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav id="navbar" class="bg-slate-950 border-b border-zinc-800 sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <img src="./logo-anx.png" alt="ANX Serviços" class="h-9 w-auto">
+                    <div>
+                        <span class="font-display text-3xl font-semibold tracking-tighter">ANX</span>
+                        <span class="font-display text-3xl font-medium tracking-tighter text-anx-red">Serviços</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-10 text-sm font-medium">
+                    <a href="#inicio" class="hover:text-anx-red transition-colors">Início</a>
+                    <a href="#servicos" class="hover:text-anx-red transition-colors">Serviços</a>
+                    <a href="#qualidade" class="hover:text-anx-red transition-colors">Qualidade</a>
+                    <a href="#como-funciona" class="hover:text-anx-red transition-colors">Como Funciona</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-x-4">
+                    <a href="https://anexoa.com.br/" target="_blank" 
+                       class="text-sm font-medium px-5 py-2.5 rounded-2xl border border-zinc-700 hover:bg-zinc-900 transition-colors flex items-center gap-x-2">
+                        <i class="fa-solid fa-external-link-alt text-xs"></i>
+                        <span>Site Principal</span>
+                    </a>
+                    <button onclick="document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' })" 
+                            class="bg-anx-red hover:bg-red-700 transition-all text-white px-6 py-2.5 rounded-2xl text-sm font-semibold flex items-center gap-x-2 shadow-lg shadow-anx-red/20">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Solicitar Orçamento</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn"
+                        class="md:hidden w-11 h-11 flex items-center justify-center text-xl hover:bg-zinc-900 rounded-2xl transition-colors"
+                        onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-slate-950 px-6 py-6">
+            <div class="flex flex-col gap-y-4 text-base font-medium">
+                <a href="#inicio" class="py-2 hover:text-anx-red" onclick="toggleMobileMenu()">Início</a>
+                <a href="#servicos" class="py-2 hover:text-anx-red" onclick="toggleMobileMenu()">Serviços</a>
+                <a href="#qualidade" class="py-2 hover:text-anx-red" onclick="toggleMobileMenu()">Qualidade</a>
+                <a href="#como-funciona" class="py-2 hover:text-anx-red" onclick="toggleMobileMenu()">Como Funciona</a>
+                
+                <div class="pt-4 border-t border-zinc-800 flex flex-col gap-y-3">
+                    <a href="https://anexoa.com.br/" target="_blank" class="text-sm py-2.5 px-5 border border-zinc-700 rounded-2xl text-center">Site Principal</a>
+                    <button onclick="document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' }); toggleMobileMenu();" 
+                            class="bg-anx-red text-white py-3 rounded-2xl font-semibold text-sm">
+                        Solicitar Orçamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio" class="relative min-h-[92vh] flex items-center justify-center bg-slate-950 pt-8">
+        <div class="absolute inset-0 bg-[radial-gradient(#27251f_0.8px,transparent_1px)] bg-[length:4px_4px] opacity-40"></div>
+        
+        <div class="max-w-screen-2xl mx-auto px-8 relative z-10">
+            <div class="max-w-5xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-x-2 bg-zinc-900 border border-zinc-800 rounded-3xl px-4 py-1.5 mb-8">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="text-sm font-medium tracking-wide">27 anos de excelência • ISO 9001</span>
+                </div>
+
+                <h1 class="font-display text-6xl md:text-7xl lg:text-7xl leading-[1.05] font-semibold tracking-tighter max-w-5xl">
+                    Precisão que o setor<br>automotivo exige.<br>
+                    <span class="text-anx-red">Serviços de excelência</span><br>
+                    que você pode confiar.
+                </h1>
+                
+                <p class="mt-6 max-w-2xl text-xl text-zinc-300">
+                    Expansão da capacidade da <span class="font-semibold text-white">Anexo Automotiva</span>. 
+                    Agora oferecemos nossa expertise em usinagem, corte, dobra e soldagem para projetos externos com os mesmos padrões de qualidade automotiva.
+                </p>
+
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <button onclick="document.getElementById('servicos').scrollIntoView({ behavior: 'smooth' })" 
+                            class="group flex-1 sm:flex-none px-9 py-4 bg-white text-slate-950 hover:bg-zinc-100 transition-all font-semibold rounded-3xl flex items-center justify-center gap-x-3 text-base shadow-xl">
+                        <span>Explorar Serviços</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    
+                    <button onclick="document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' })" 
+                            class="flex-1 sm:flex-none px-9 py-4 border border-white/70 hover:bg-white/5 transition-all font-semibold rounded-3xl flex items-center justify-center gap-x-3 text-base">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Solicitar Orçamento</span>
+                    </button>
+                </div>
+
+                <div class="mt-12 flex items-center gap-x-8 text-sm">
+                    <div class="flex -space-x-3">
+                        <div class="w-8 h-8 bg-zinc-700 border border-zinc-600 rounded-full overflow-hidden ring-2 ring-slate-950"><img src="https://picsum.photos/id/1005/32/32" class="object-cover"></div>
+                        <div class="w-8 h-8 bg-zinc-700 border border-zinc-600 rounded-full overflow-hidden ring-2 ring-slate-950"><img src="https://picsum.photos/id/1011/32/32" class="object-cover"></div>
+                        <div class="w-8 h-8 bg-zinc-700 border border-zinc-600 rounded-full overflow-hidden ring-2 ring-slate-950"><img src="https://picsum.photos/id/201/32/32" class="object-cover"></div>
+                    </div>
+                    <div class="text-zinc-400 text-sm">
+                        <span class="font-semibold text-white">+180</span> projetos entregues em 2025
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 hidden lg:block">
+            <div class="flex flex-col items-center gap-y-1 text-xs tracking-[2px] text-zinc-500">
+                <span>ROLE PARA EXPLORAR</span>
+                <i class="fa-solid fa-chevron-down animate-bounce"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="max-w-screen-2xl mx-auto px-8 pt-16 pb-20 border-b border-zinc-800">
+        <div class="grid md:grid-cols-12 gap-x-12 items-center">
+            <div class="md:col-span-7">
+                <div class="uppercase tracking-[3px] text-xs font-semibold text-anx-red mb-3">SOBRE A ANX SERVIÇOS</div>
+                <h2 class="font-display text-5xl leading-none tracking-tighter font-semibold">27 anos de expertise<br>agora ao seu dispor.</h2>
+                
+                <div class="mt-8 max-w-2xl text-lg text-zinc-300 space-y-6">
+                    <p>A ANX Serviços nasce da expansão da <strong class="text-white">Anexo Automotiva</strong>, referência há quase três décadas no desenvolvimento e fabricação de acessórios automotivos de alta precisão.</p>
+                    <p>Ampliamos nossa capacidade de mão de obra e equipamentos para atender projetos externos com o mesmo rigor técnico, qualidade e comprometimento que já conquistou a confiança de grandes players do setor automotivo.</p>
+                </div>
+            </div>
+            
+            <div class="md:col-span-5 mt-10 md:mt-0">
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <div class="text-5xl font-semibold tracking-tighter text-anx-red">27</div>
+                            <div class="text-sm text-zinc-400 mt-1">anos de mercado</div>
+                        </div>
+                        <div>
+                            <div class="text-5xl font-semibold tracking-tighter text-anx-red">ISO</div>
+                            <div class="text-sm text-zinc-400 mt-1">9001:2015</div>
+                        </div>
+                        <div>
+                            <div class="text-5xl font-semibold tracking-tighter">100%</div>
+                            <div class="text-sm text-zinc-400 mt-1">rastreabilidade</div>
+                        </div>
+                        <div>
+                            <div class="text-5xl font-semibold tracking-tighter">±0,05</div>
+                            <div class="text-sm text-zinc-400 mt-1">mm de tolerância</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="max-w-screen-2xl mx-auto px-8 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div>
+                <div class="uppercase tracking-[3px] text-xs font-semibold text-anx-red mb-3">O QUE OFERECEMOS</div>
+                <h2 class="font-display text-5xl tracking-tighter font-semibold">Serviços de alta precisão</h2>
+            </div>
+            <p class="max-w-md text-zinc-400 mt-4 md:mt-0">Cada processo é executado com equipamentos de última geração e controle rigoroso de qualidade, seguindo os mais exigentes padrões do setor automotivo.</p>
+        </div>
+
+        <!-- Services Grid -->
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- QUALIDADE -->
+    <section id="qualidade" class="bg-zinc-900 border-y border-zinc-800 py-20">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="max-w-3xl">
+                <div class="uppercase tracking-[3px] text-xs font-semibold text-anx-red mb-3">COMPROMISSO COM A EXCELÊNCIA</div>
+                <h2 class="font-display text-5xl tracking-tighter font-semibold">Qualidade automotiva<br>em cada etapa.</h2>
+                <p class="mt-6 text-lg text-zinc-300">Não entregamos apenas peças. Entregamos confiança, rastreabilidade e peças que passam nos mais rigorosos controles de qualidade do setor.</p>
+            </div>
+
+            <div class="mt-14 grid md:grid-cols-3 gap-6">
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-8">
+                    <div class="w-12 h-12 bg-anx-red/10 text-anx-red flex items-center justify-center rounded-2xl mb-6">
+                        <i class="fa-solid fa-check-double text-3xl"></i>
+                    </div>
+                    <h4 class="font-semibold text-xl">ISO 9001:2015</h4>
+                    <p class="mt-3 text-zinc-400">Certificação internacional de gestão da qualidade. Processos padronizados e continuamente melhorados.</p>
+                </div>
+                
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-8">
+                    <div class="w-12 h-12 bg-anx-red/10 text-anx-red flex items-center justify-center rounded-2xl mb-6">
+                        <i class="fa-solid fa-microscope text-3xl"></i>
+                    </div>
+                    <h4 class="font-semibold text-xl">Controle Dimensional</h4>
+                    <p class="mt-3 text-zinc-400">Inspeção com equipamentos de alta precisão (paquímetros, micrômetros, projetor de perfil e CMM quando necessário). Relatórios completos inclusos.</p>
+                </div>
+                
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-8">
+                    <div class="w-12 h-12 bg-anx-red/10 text-anx-red flex items-center justify-center rounded-2xl mb-6">
+                        <i class="fa-solid fa-link text-3xl"></i>
+                    </div>
+                    <h4 class="font-semibold text-xl">Rastreabilidade Total</h4>
+                    <p class="mt-3 text-zinc-400">Do lote de matéria-prima até a peça final. Certificados de material, laudos e histórico completo disponíveis para cada pedido.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-zinc-950 border border-zinc-800 rounded-3xl px-8 py-7 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <span class="font-semibold">Atendemos normas automotivas</span> — IATF 16949, PPAP, APQP e requisitos específicos de clientes.
+                </div>
+                <button onclick="document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' })" 
+                        class="whitespace-nowrap px-8 py-3.5 text-sm font-semibold border border-white/70 hover:bg-white hover:text-slate-950 transition-all rounded-2xl">
+                    Falar com nosso time de qualidade
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="max-w-screen-2xl mx-auto px-8 py-20">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <div class="text-xs tracking-[3px] font-semibold text-anx-red">NOSSA ESTRUTURA</div>
+                <h3 class="font-display text-4xl tracking-tighter font-semibold">Capacidade real. Qualidade visível.</h3>
+            </div>
+            <a href="#form-section" class="hidden md:block text-sm font-medium hover:text-anx-red transition-colors">Quero um orçamento →</a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div class="group relative overflow-hidden rounded-3xl aspect-[16/10] bg-zinc-900">
+                <img src="https://picsum.photos/id/1018/800/600" class="gallery-img w-full h-full object-cover" alt="Máquina de corte a laser de precisão em operação na fábrica ANX Serviços">
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-5">
+                    <span class="text-sm font-medium">Corte a Laser</span>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-3xl aspect-[16/10] bg-zinc-900">
+                <img src="https://picsum.photos/id/160/800/600" class="gallery-img w-full h-full object-cover" alt="Centro de usinagem CNC de 5 eixos realizando fresamento de precisão">
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-5">
+                    <span class="text-sm font-medium">Usinagem CNC</span>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-3xl aspect-[16/10] bg-zinc-900">
+                <img src="https://picsum.photos/id/201/800/600" class="gallery-img w-full h-full object-cover" alt="Prensa CNC de dobra de chapas metálicas em ambiente industrial">
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-5">
+                    <span class="text-sm font-medium">Dobra CNC</span>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-3xl aspect-[16/10] bg-zinc-900">
+                <img src="https://picsum.photos/id/251/800/600" class="gallery-img w-full h-full object-cover" alt="Célula de soldagem MIG/MAG automatizada com alta precisão">
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-5">
+                    <span class="text-sm font-medium">Soldagem Certificada</span>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-3xl aspect-[16/10] bg-zinc-900">
+                <img src="https://picsum.photos/id/29/800/600" class="gallery-img w-full h-full object-cover" alt="Área de controle de qualidade com equipamentos de medição de alta precisão">
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-5">
+                    <span class="text-sm font-medium">Controle de Qualidade</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="max-w-screen-2xl mx-auto px-8 py-20 border-t border-zinc-800">
+        <div class="max-w-3xl mb-14">
+            <div class="text-xs tracking-[3px] font-semibold text-anx-red">PROCESSO SIMPLIFICADO</div>
+            <h2 class="font-display text-5xl tracking-tighter font-semibold mt-2">Do seu desenho até a entrega.<br>Simples e transparente.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-5 gap-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-7 relative">
+                <div class="step-number text-6xl font-black tracking-tighter mb-4">01</div>
+                <h4 class="font-semibold text-lg">Envio da Solicitação</h4>
+                <p class="mt-3 text-sm text-zinc-400">Envie seu desenho técnico, especificações e quantidade desejada através do formulário ou WhatsApp.</p>
+            </div>
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-7 relative">
+                <div class="step-number text-6xl font-black tracking-tighter mb-4">02</div>
+                <h4 class="font-semibold text-lg">Análise Técnica</h4>
+                <p class="mt-3 text-sm text-zinc-400">Nossa equipe de engenharia analisa viabilidade, tolerâncias e sugere melhorias para otimizar custo e qualidade.</p>
+            </div>
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-7 relative">
+                <div class="step-number text-6xl font-black tracking-tighter mb-4">03</div>
+                <h4 class="font-semibold text-lg">Cotação em até 4h</h4>
+                <p class="mt-3 text-sm text-zinc-400">Receba uma proposta clara com prazo, valor e condições. Sem surpresas.</p>
+            </div>
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-7 relative">
+                <div class="step-number text-6xl font-black tracking-tighter mb-4">04</div>
+                <h4 class="font-semibold text-lg">Produção &amp; QC</h4>
+                <p class="mt-3 text-sm text-zinc-400">Produção com controle em todas as etapas + inspeção final com emissão de laudo dimensional.</p>
+            </div>
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-7 relative">
+                <div class="step-number text-6xl font-black tracking-tighter mb-4">05</div>
+                <h4 class="font-semibold text-lg">Entrega</h4>
+                <p class="mt-3 text-sm text-zinc-400">Peças embaladas adequadamente com toda a documentação técnica e rastreabilidade.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO DE ORÇAMENTO -->
+    <section id="form-section" class="max-w-screen-2xl mx-auto px-8 py-20 bg-zinc-900 border-t border-zinc-800">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="inline-block px-4 py-1 bg-anx-red/10 text-anx-red rounded-3xl text-xs tracking-[2px] font-semibold mb-4">ORÇAMENTO RÁPIDO</div>
+                <h2 class="font-display text-5xl tracking-tighter font-semibold">Pronto para começar seu projeto?</h2>
+                <p class="mt-3 text-zinc-300 max-w-md mx-auto">Preencha o formulário abaixo e nossa equipe retornará com uma cotação detalhada em até 4 horas úteis.</p>
+            </div>
+
+            <form id="quote-form" class="bg-zinc-950 border border-zinc-800 rounded-3xl p-9 md:p-12" onsubmit="handleFormSubmit(event)">
+                <div class="grid md:grid-cols-2 gap-x-6 gap-y-6">
+                    <!-- Nome -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-zinc-300">Nome completo</label>
+                        <input type="text" id="nome" required 
+                               class="w-full bg-zinc-900 border border-zinc-700 focus:border-orange-500 transition-colors rounded-2xl px-5 py-3.5 text-white placeholder:text-zinc-500 outline-none">
+                    </div>
+                    
+                    <!-- Empresa -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-zinc-300">Empresa</label>
+                        <input type="text" id="empresa" required 
+                               class="w-full bg-zinc-900 border border-zinc-700 focus:border-orange-500 transition-colors rounded-2xl px-5 py-3.5 text-white placeholder:text-zinc-500 outline-none">
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-zinc-300">E-mail profissional</label>
+                        <input type="email" id="email" required 
+                               class="w-full bg-zinc-900 border border-zinc-700 focus:border-orange-500 transition-colors rounded-2xl px-5 py-3.5 text-white placeholder:text-zinc-500 outline-none">
+                    </div>
+
+                    <!-- Telefone -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-zinc-300">Telefone / WhatsApp</label>
+                        <input type="tel" id="telefone" required placeholder="(11) 99999-9999"
+                               class="w-full bg-zinc-900 border border-zinc-700 focus:border-orange-500 transition-colors rounded-2xl px-5 py-3.5 text-white placeholder:text-zinc-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Serviços -->
+                <div class="mt-6">
+                    <label class="block text-sm font-medium mb-3 text-zinc-300">Quais serviços você precisa? (selecione um ou mais)</label>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="services-checkboxes">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="mt-6 grid md:grid-cols-2 gap-x-6 gap-y-6">
+                    <!-- Quantidade -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-zinc-300">Quantidade estimada / Lote</label>
+                        <input type="text" id="quantidade" placeholder="Ex: 500 peças ou protótipo"
+                               class="w-full bg-zinc-900 border border-zinc-700 focus:border-orange-500 transition-colors rounded-2xl px-5 py-3.5 text-white placeholder:text-zinc-500 outline-none">
+                    </div>
+
+                    <!-- Prazo -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-zinc-300">Prazo desejado</label>
+                        <input type="text" id="prazo" placeholder="Ex: 15 dias úteis"
+                               class="w-full bg-zinc-900 border border-zinc-700 focus:border-orange-500 transition-colors rounded-2xl px-5 py-3.5 text-white placeholder:text-zinc-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Descrição -->
+                <div class="mt-6">
+                    <label class="block text-sm font-medium mb-2 text-zinc-300">Descreva seu projeto ou envie as especificações</label>
+                    <textarea id="descricao" rows="4" required placeholder="Ex: Suportes de fixação em aço carbono 3mm, com furação e solda de pinos..."
+                              class="w-full bg-zinc-900 border border-zinc-700 focus:border-orange-500 transition-colors rounded-3xl px-5 py-4 text-white placeholder:text-zinc-500 outline-none resize-y"></textarea>
+                </div>
+
+                <!-- Anexos -->
+                <div class="mt-6">
+                    <label class="block text-sm font-medium mb-2 text-zinc-300">Anexar desenhos técnicos (PDF, DWG, STEP, etc.)</label>
+                    <div class="border border-dashed border-zinc-700 hover:border-zinc-500 transition-colors rounded-3xl px-6 py-8 text-center cursor-pointer" onclick="document.getElementById('file-upload').click()">
+                        <input type="file" id="file-upload" multiple class="hidden">
+                        <i class="fa-solid fa-cloud-upload-alt text-3xl text-zinc-400 mb-3"></i>
+                        <p class="text-sm text-zinc-400">Arraste os arquivos ou clique para selecionar</p>
+                        <p class="text-[10px] text-zinc-500 mt-1">Máximo 25MB por arquivo</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex items-start gap-x-3">
+                    <input type="checkbox" id="lgpd" required class="mt-1 accent-orange-500">
+                    <label for="lgpd" class="text-xs text-zinc-400">Concordo com o tratamento dos meus dados conforme a LGPD para fins de cotação e contato comercial.</label>
+                </div>
+
+                <button type="submit" 
+                        class="mt-8 w-full py-4 bg-anx-red hover:bg-red-700 active:bg-orange-700 transition-all text-white font-semibold rounded-3xl flex items-center justify-center gap-x-3 text-base shadow-xl shadow-anx-red/30">
+                    <span>ENVIAR SOLICITAÇÃO DE ORÇAMENTO</span>
+                </button>
+                
+                <p class="text-center text-[10px] text-zinc-500 mt-4">Nossa equipe entrará em contato em até 4 horas úteis.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- CONTATO / FOOTER -->
+    <footer class="bg-slate-950 border-t border-zinc-800">
+        <div class="max-w-screen-2xl mx-auto px-8 pt-14 pb-10">
+            <div class="grid md:grid-cols-12 gap-y-12">
+                <!-- Info -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <img src="./logo-anx.png" alt="ANX Serviços" class="h-8 w-auto">
+                        <span class="font-display text-3xl font-semibold tracking-tighter">ANX Serviços</span>
+                    </div>
+                    <p class="text-zinc-400 max-w-sm">Serviços de usinagem, corte, dobra e soldagem de alta precisão para o setor automotivo e industrial.</p>
+                    
+                    <div class="mt-8 flex gap-x-4">
+                        <a href="https://wa.me/551144480855?text=Olá%20ANX%20Serviços%2C%20gostaria%20de%20solicitar%20um%20orçamento" target="_blank"
+                           class="flex items-center gap-x-2 bg-emerald-600 hover:bg-emerald-700 transition-colors text-sm font-medium px-5 h-11 rounded-2xl">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <div class="text-xs tracking-widest font-semibold text-anx-red mb-4">CONTATO</div>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <div class="text-zinc-400 text-xs">Telefone</div>
+                            <a href="tel:1144480855" class="hover:text-anx-red">(11) 4448-0855</a>
+                        </div>
+                        <div>
+                            <div class="text-zinc-400 text-xs">E-mail</div>
+                            <a href="mailto:administrativo@anexoa.com.br" class="hover:text-anx-red">administrativo@anexoa.com.br</a>
+                        </div>
+                        <div>
+                            <div class="text-zinc-400 text-xs">Horário</div>
+                            <span>Segunda a Sexta • 07h às 17h</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4">
+                    <div class="text-xs tracking-widest font-semibold text-anx-red mb-4">ENDEREÇO</div>
+                    <address class="not-italic text-sm leading-relaxed text-zinc-300">
+                        Rua Rio de Janeiro, 408<br>
+                        Chácara do Solar I – Santana de Parnaíba<br>
+                        SP • CEP 06530-020
+                    </address>
+                    
+                    <div class="mt-6 text-xs text-zinc-500">
+                        Uma divisão da <span class="font-medium text-white">Anexo Automotiva</span><br>
+                        <a href="https://anexoa.com.br/" target="_blank" class="hover:text-anx-red underline">www.anexoa.com.br</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-zinc-800 flex flex-col md:flex-row justify-between text-xs text-zinc-500 gap-y-2">
+                <div>© 2026 ANX Serviços. Todos os direitos reservados.</div>
+                <div class="flex gap-x-5">
+                    <span>Política de Privacidade</span>
+                    <span>Termos de Uso</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SERVICE MODAL -->
+    <div id="service-modal" onclick="if (event.target.id === 'service-modal') closeModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="service-modal bg-zinc-900 border border-zinc-700 w-full max-w-4xl rounded-3xl overflow-hidden max-h-[92vh] flex flex-col">
+            
+            <!-- Modal Header -->
+            <div class="px-8 py-5 border-b border-zinc-700 flex items-center justify-between bg-zinc-950">
+                <div class="flex items-center gap-x-4">
+                    <div id="modal-icon" class="w-10 h-10 flex-shrink-0"></div>
+                    <div>
+                        <h3 id="modal-title" class="font-display text-3xl font-semibold tracking-tight"></h3>
+                        <p id="modal-short" class="text-sm text-anx-red"></p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="w-10 h-10 flex items-center justify-center text-2xl text-zinc-400 hover:text-white transition-colors">×</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-8">
+                <div class="grid md:grid-cols-5 gap-8">
+                    <!-- Image -->
+                    <div class="md:col-span-3">
+                        <img id="modal-image" class="w-full rounded-2xl shadow-2xl border border-zinc-800" alt="">
+                        
+                        <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-zinc-950 border border-zinc-800 rounded-2xl py-3">
+                                <div id="modal-metric-1" class="font-semibold text-anx-red"></div>
+                                <div class="text-[10px] text-zinc-400">TOLERÂNCIA</div>
+                            </div>
+                            <div class="bg-zinc-950 border border-zinc-800 rounded-2xl py-3">
+                                <div id="modal-metric-2" class="font-semibold text-anx-red"></div>
+                                <div class="text-[10px] text-zinc-400">CAPACIDADE</div>
+                            </div>
+                            <div class="bg-zinc-950 border border-zinc-800 rounded-2xl py-3">
+                                <div id="modal-metric-3" class="font-semibold text-anx-red"></div>
+                                <div class="text-[10px] text-zinc-400">MATERIAIS</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="md:col-span-2 space-y-7">
+                        <div>
+                            <h4 class="font-semibold tracking-wide text-sm mb-3 text-anx-red">SOBRE O PROCESSO</h4>
+                            <p id="modal-desc" class="text-[15px] leading-relaxed text-zinc-200"></p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold tracking-wide text-sm mb-3 text-anx-red">BENEFÍCIOS PARA SEU PROJETO</h4>
+                            <ul id="modal-benefits" class="space-y-2 text-sm"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specs Table -->
+                <div class="mt-9">
+                    <h4 class="font-semibold tracking-wide text-sm mb-4 text-anx-red">ESPECIFICAÇÕES TÉCNICAS</h4>
+                    <table class="w-full text-sm spec-table">
+                        <tbody id="modal-specs">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-8">
+                    <h4 class="font-semibold tracking-wide text-sm mb-3 text-anx-red">APLICAÇÕES COMUNS</h4>
+                    <div id="modal-applications" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-zinc-700 bg-zinc-950 flex flex-col sm:flex-row gap-3">
+                <button onclick="requestQuoteFromModal()" 
+                        class="flex-1 py-4 bg-anx-red hover:bg-red-700 active:bg-orange-700 transition-all rounded-2xl font-semibold flex items-center justify-center gap-x-2">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <span>Solicitar Orçamento para este Serviço</span>
+                </button>
+                <button onclick="closeModal()" 
+                        class="flex-1 py-4 border border-zinc-600 hover:bg-zinc-800 transition-all rounded-2xl font-medium">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" onclick="if (event.target.id === 'success-modal') closeSuccessModal()" class="hidden fixed inset-0 bg-black/80 z-[110] flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="bg-zinc-900 border border-zinc-700 rounded-3xl max-w-md w-full p-9 text-center">
+            <div class="mx-auto w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mb-6">
+                <i class="fa-solid fa-check text-emerald-400 text-4xl"></i>
+            </div>
+            <h3 class="font-display text-3xl tracking-tight font-semibold">Solicitação recebida!</h3>
+            <p class="mt-3 text-zinc-300">Obrigado! Nossa equipe de engenharia vai analisar seu projeto e retornará com uma cotação detalhada em até <strong class="text-white">4 horas úteis</strong>.</p>
+            
+            <div class="mt-7 text-xs bg-zinc-950 border border-zinc-800 rounded-2xl p-4 text-left">
+                <div class="flex gap-x-2 text-emerald-400"><i class="fa-solid fa-info-circle mt-0.5"></i> <span class="font-medium">Próximos passos:</span></div>
+                <ul class="mt-2 text-zinc-400 space-y-1 pl-1 text-xs">
+                    <li>• Análise técnica do seu desenho</li>
+                    <li>• Definição de processo e materiais ideais</li>
+                    <li>• Envio da proposta comercial completa</li>
+                </ul>
+            </div>
+
+            <button onclick="closeSuccessModal()" 
+                    class="mt-7 w-full py-3.5 bg-white text-slate-950 font-semibold rounded-2xl">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('nav-scrolled', 'shadow-xl');
+                } else {
+                    navbar.classList.remove('nav-scrolled', 'shadow-xl');
+                }
+            });
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Services Data
+        const services = [
+            {
+                id: "laser",
+                title: "Corte a Laser de Precisão",
+                short: "Corte de chapas e tubos com velocidade e acabamento superior",
+                icon: `<i class="fa-solid fa-bolt text-anx-red text-3xl"></i>`,
+                image: "https://picsum.photos/id/1018/1200/800",
+                desc: "Nosso serviço de corte a laser oferece precisão milimétrica em chapas de aço carbono, inox, alumínio e outros materiais. Ideal para peças complexas, protótipos e produção seriada com excelente custo-benefício e acabamento de borda de alta qualidade.",
+                metrics: ["±0,1 mm", "até 25mm", "Aço / Inox / Al"],
+                benefits: [
+                    "Alta velocidade de corte e repetibilidade",
+                    "Mínima zona afetada pelo calor",
+                    "Acabamento excelente, reduzindo usinagem posterior",
+                    "Ideal para geometrias complexas e furações"
+                ],
+                specs: [
+                    { label: "Espessura máxima (aço carbono)", value: "25 mm" },
+                    { label: "Espessura máxima (inox)", value: "15 mm" },
+                    { label: "Tolerância dimensional", value: "± 0,1 mm" },
+                    { label: "Área de trabalho", value: "3000 × 1500 mm" },
+                    { label: "Potência do equipamento", value: "6 kW" }
+                ],
+                applications: ["Suportes estruturais", "Painéis de carroceria", "Suportes de bateria", "Peças de chassis", "Grelhas e grades"]
+            },
+            {
+                id: "dobra",
+                title: "Dobra CNC / Prensa",
+                short: "Dobra de precisão em chapas com ângulos exatos e repetibilidade",
+                icon: `<i class="fa-solid fa-compress-arrows-alt text-anx-red text-3xl"></i>`,
+                image: "https://picsum.photos/id/160/1200/800",
+                desc: "Realizamos dobras CNC de alta precisão em prensa de até 200 toneladas. Controle numérico garante ângulos exatos e repetibilidade para produção em série ou lotes menores, com excelente controle de retorno elástico.",
+                metrics: ["±0,3°", "200 ton", "até 3m"],
+                benefits: [
+                    "Alta repetibilidade e precisão angular",
+                    "Controle de retorno elástico",
+                    "Ideal para peças estruturais automotivas",
+                    "Capacidade para lotes médios e grandes"
+                ],
+                specs: [
+                    { label: "Força da prensa", value: "200 toneladas" },
+                    { label: "Comprimento máximo", value: "3000 mm" },
+                    { label: "Tolerância angular", value: "± 0,3°" },
+                    { label: "Espessura máxima", value: "10 mm (aço)" },
+                    { label: "Ferramentas disponíveis", value: "Várias matrizes padrão" }
+                ],
+                applications: ["Longarinas", "Suportes de motor", "Caixas de bateria", "Perfis estruturais", "Protetores de cárter"]
+            },
+            {
+                id: "usinagem",
+                title: "Usinagem CNC",
+                short: "Fresamento e torneamento de alta precisão em metais",
+                icon: `<i class="fa-solid fa-cogs text-anx-red text-3xl"></i>`,
+                image: "https://picsum.photos/id/1005/1200/800",
+                desc: "Centros de usinagem CNC de última geração para peças de alta complexidade. Fresamento 3 e 5 eixos e torneamento com precisão de até ±0,02mm. Perfeito para componentes funcionais e peças de motor.",
+                metrics: ["±0,02 mm", "5 eixos", "Aço / Al / Inox"],
+                benefits: [
+                    "Tolerâncias extremamente apertadas",
+                    "Acabamento superficial superior",
+                    "Capacidade para peças complexas 5 eixos",
+                    "Ideal para protótipos e produção"
+                ],
+                specs: [
+                    { label: "Tolerância típica", value: "± 0,02 mm" },
+                    { label: "Eixos disponíveis", value: "3 e 5 eixos" },
+                    { label: "Diâmetro máximo (torno)", value: "320 mm" },
+                    { label: "Curso X/Y/Z", value: "850 × 650 × 650 mm" },
+                    { label: "Acabamento superficial", value: "Ra 0.8 ~ 1.6" }
+                ],
+                applications: ["Flanges e conexões", "Suportes de precisão", "Carcaças de motor", "Eixos e pinos", "Adaptadores e manifolds"]
+            },
+            {
+                id: "solda",
+                title: "Soldagem Certificada",
+                short: "Solda MIG, MAG e TIG com certificação e alta integridade",
+                icon: `<i class="fa-solid fa-fire text-anx-red text-3xl"></i>`,
+                image: "https://picsum.photos/id/251/1200/800",
+                desc: "Equipe de soldadores certificados e processos controlados (WPS/PQR). Soldagem MIG/MAG e TIG para aplicações estruturais e de alta exigência de integridade. Realizamos também solda robótica para grandes volumes.",
+                metrics: ["Certificada", "WPS/PQR", "Robótica"],
+                benefits: [
+                    "Soldadores e processos certificados",
+                    "Alta integridade estrutural",
+                    "Solda robótica para grandes séries",
+                    "Documentação completa inclusa"
+                ],
+                specs: [
+                    { label: "Processos", value: "MIG / MAG / TIG" },
+                    { label: "Certificação", value: "WPS / PQR disponíveis" },
+                    { label: "Espessura", value: "0,8 mm até 25 mm" },
+                    { label: "Materiais", value: "Aço carbono, inox, alumínio" },
+                    { label: "Capacidade robótica", value: "Sim (célula dedicada)" }
+                ],
+                applications: ["Chassis e estruturas", "Tanques e reservatórios", "Suportes soldados", "Gaiolas de proteção", "Subconjuntos automotivos"]
+            },
+            {
+                id: "serra",
+                title: "Corte com Serra Industrial",
+                short: "Corte de precisão em barras, tubos e perfis metálicos",
+                icon: `<i class="fa-solid fa-cut text-anx-red text-3xl"></i>`,
+                image: "https://picsum.photos/id/29/1200/800",
+                desc: "Corte com serra de fita CNC de alta precisão para barras, tubos e perfis. Ideal para preparação de material para usinagem posterior ou peças que exigem corte reto com tolerâncias controladas.",
+                metrics: ["±0,5 mm", "Ø 300mm", "Alta produção"],
+                benefits: [
+                    "Corte reto e perpendicular",
+                    "Alta produtividade para lotes",
+                    "Menor perda de material",
+                    "Preparação ideal para usinagem"
+                ],
+                specs: [
+                    { label: "Diâmetro máximo", value: "300 mm" },
+                    { label: "Tolerância de corte", value: "± 0,5 mm" },
+                    { label: "Capacidade de produção", value: "Alta (célula dedicada)" },
+                    { label: "Materiais", value: "Todos os metais" },
+                    { label: "Comprimento máximo", value: "6 metros" }
+                ],
+                applications: ["Corte de barras para usinagem", "Preparação de tubos", "Perfis estruturais", "Peças para montagem", "Corte de tarugos"]
+            },
+            {
+                id: "ferramentaria",
+                title: "Ferramentaria & Moldes",
+                short: "Projeto e fabricação de matrizes, moldes e dispositivos",
+                icon: `<i class="fa-solid fa-tools text-anx-red text-3xl"></i>`,
+                image: "https://picsum.photos/id/160/1200/800",
+                desc: "Desenvolvimento e fabricação de matrizes de estampagem, moldes e dispositivos de usinagem sob medida. Reduza custos de produção e aumente a repetibilidade dos seus processos com ferramentas próprias.",
+                metrics: ["Sob medida", "Prototipagem", "Manutenção"],
+                benefits: [
+                    "Redução de custo por peça",
+                    "Maior repetibilidade e qualidade",
+                    "Suporte completo (projeto + fabricação)",
+                    "Manutenção e ajustes inclusos"
+                ],
+                specs: [
+                    { label: "Tipo de ferramentas", value: "Matrizes de estampagem, moldes, gabaritos" },
+                    { label: "Capacidade", value: "Projeto + fabricação completa" },
+                    { label: "Materiais de ferramenta", value: "Aço ferramenta, D2, etc." },
+                    { label: "Lead time típico", value: "15 a 45 dias" },
+                    { label: "Suporte", value: "Manutenção e reparos" }
+                ],
+                applications: ["Matrizes de estampagem", "Dispositivos de solda", "Gabaritos de usinagem", "Moldes de injeção", "Ferramentas especiais"]
+            },
+            {
+                id: "acabamento",
+                title: "Usinagem de Precisão & Acabamentos",
+                short: "Acabamento superficial, furação, rosqueamento e tratamentos",
+                icon: `<i class="fa-solid fa-magic text-anx-red text-3xl"></i>`,
+                image: "https://picsum.photos/id/201/1200/800",
+                desc: "Complementamos os processos com furação de precisão, rosqueamento, rebarbação, tratamento superficial e montagem de subconjuntos. Entregamos a peça pronta para uso ou montagem.",
+                metrics: ["Ra 0.8", "Múltiplos", "Montagem"],
+                benefits: [
+                    "Peça pronta para montagem",
+                    "Acabamento superficial controlado",
+                    "Redução de operações no cliente",
+                    "Controle de qualidade integrado"
+                ],
+                specs: [
+                    { label: "Acabamento superficial", value: "Ra 0.4 ~ 3.2" },
+                    { label: "Furação e rosqueamento", value: "CNC de alta precisão" },
+                    { label: "Tratamentos", value: "Zinco, fosfatização, pintura" },
+                    { label: "Montagem", value: "Subconjuntos soldados e usinados" },
+                    { label: "Inspeção final", value: "100% com laudo" }
+                ],
+                applications: ["Peças prontas para montagem", "Kits de componentes", "Peças com tratamento superficial", "Subconjuntos soldados", "Peças com furação complexa"]
+            }
+        ];
+
+        // Render Services Grid
+        function renderServices() {
+            const container = document.getElementById('services-grid');
+            container.innerHTML = '';
+
+            services.forEach(service => {
+                const card = document.createElement('div');
+                card.className = `industrial-card group bg-zinc-900 border border-zinc-800 hover:border-anx-red/40 rounded-3xl overflow-hidden cursor-pointer flex flex-col`;
+                card.innerHTML = `
+                    <div class="h-44 bg-zinc-950 relative overflow-hidden">
+                        <img src="${service.image}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="${service.title}">
+                        <div class="absolute top-4 right-4 bg-zinc-900/90 backdrop-blur px-3 py-1 rounded-2xl text-xs font-medium flex items-center gap-x-1.5">
+                            ${service.icon}
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-semibold text-xl tracking-tight">${service.title}</h3>
+                        <p class="mt-2 text-sm text-zinc-400 flex-1">${service.short}</p>
+                        
+                        <div class="mt-5 flex items-center justify-between">
+                            <div class="flex -space-x-1">
+                                ${service.metrics.map(m => `<div class="text-[10px] px-2.5 py-px bg-zinc-800 rounded-xl border border-zinc-700">${m}</div>`).join('')}
+                            </div>
+                            <button class="text-anx-red group-hover:text-red-400 transition-colors text-sm font-medium flex items-center gap-x-1">
+                                Ver detalhes <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                card.onclick = () => openServiceModal(service.id);
+                container.appendChild(card);
+            });
+        }
+
+        // Render checkboxes for form
+        function renderServiceCheckboxes() {
+            const container = document.getElementById('services-checkboxes');
+            container.innerHTML = '';
+
+            services.forEach(service => {
+                const div = document.createElement('div');
+                div.className = `flex items-center gap-x-2.5 bg-zinc-900 border border-zinc-700 hover:border-zinc-600 px-4 py-3 rounded-2xl cursor-pointer transition-colors`;
+                
+                div.innerHTML = `
+                    <input type="checkbox" id="check-${service.id}" value="${service.id}" class="accent-orange-500 w-4 h-4">
+                    <label for="check-${service.id}" class="text-sm cursor-pointer flex-1">${service.title}</label>
+                `;
+                
+                // Allow clicking the whole div to toggle checkbox
+                div.onclick = (e) => {
+                    if (e.target.tagName !== 'INPUT') {
+                        const checkbox = div.querySelector('input');
+                        checkbox.checked = !checkbox.checked;
+                    }
+                };
+                
+                container.appendChild(div);
+            });
+        }
+
+        // Open Service Modal
+        let currentServiceId = null;
+
+        function openServiceModal(serviceId) {
+            const service = services.find(s => s.id === serviceId);
+            if (!service) return;
+
+            currentServiceId = serviceId;
+
+            // Fill content
+            document.getElementById('modal-icon').innerHTML = service.icon;
+            document.getElementById('modal-title').textContent = service.title;
+            document.getElementById('modal-short').textContent = service.short;
+            document.getElementById('modal-image').src = service.image;
+            document.getElementById('modal-desc').textContent = service.desc;
+
+            // Metrics
+            const metricsEls = ['modal-metric-1', 'modal-metric-2', 'modal-metric-3'];
+            metricsEls.forEach((id, i) => {
+                document.getElementById(id).textContent = service.metrics[i] || '';
+            });
+
+            // Benefits
+            const benefitsList = document.getElementById('modal-benefits');
+            benefitsList.innerHTML = service.benefits.map(b => 
+                `<li class="flex gap-x-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 text-sm"></i> <span>${b}</span></li>`
+            ).join('');
+
+            // Specs table
+            const specsBody = document.getElementById('modal-specs');
+            specsBody.innerHTML = service.specs.map(row => `
+                <tr>
+                    <td class="pr-8 text-zinc-400 w-2/3">${row.label}</td>
+                    <td class="font-medium text-right">${row.value}</td>
+                </tr>
+            `).join('');
+
+            // Applications
+            const appsContainer = document.getElementById('modal-applications');
+            appsContainer.innerHTML = service.applications.map(app => 
+                `<span class="inline-block bg-zinc-800 text-xs px-4 py-1 rounded-2xl border border-zinc-700">${app}</span>`
+            ).join('');
+
+            // Show modal
+            document.getElementById('service-modal').classList.remove('hidden');
+            document.getElementById('service-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('service-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Request quote from modal
+        function requestQuoteFromModal() {
+            closeModal();
+            
+            // Pre-select the service in the form
+            setTimeout(() => {
+                document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+                
+                // Check the corresponding checkbox
+                setTimeout(() => {
+                    const checkbox = document.getElementById(`check-${currentServiceId}`);
+                    if (checkbox) checkbox.checked = true;
+                }, 800);
+            }, 300);
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            // Loading state
+            submitBtn.innerHTML = `<span class="flex items-center justify-center gap-x-2"><i class="fa-solid fa-spinner fa-spin"></i> Enviando solicitação...</span>`;
+            submitBtn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+
+                // Show success modal
+                document.getElementById('success-modal').classList.remove('hidden');
+                document.getElementById('success-modal').classList.add('flex');
+
+                // Reset form
+                form.reset();
+
+                // Optional: Send data to console for now (user can integrate later)
+                console.log('%c[ANX Serviços] Formulário enviado com sucesso (simulado). Integre com Formspree ou backend real.', 'color:#64748b');
+            }, 1450);
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Phone mask
+        function initPhoneMask() {
+            const phoneInput = document.getElementById('telefone');
+            if (!phoneInput) return;
+
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 11) value = value.slice(0, 11);
+                
+                if (value.length > 6) {
+                    value = value.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+                } else if (value.length > 2) {
+                    value = value.replace(/^(\d{2})(\d{0,5}).*/, '($1) $2');
+                }
+                e.target.value = value;
+            });
+        }
+
+        // Initialize everything
+        function initializeSite() {
+            initializeTailwind();
+            initNavbar();
+            renderServices();
+            renderServiceCheckboxes();
+            initPhoneMask();
+
+            // Keyboard support for modals
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const serviceModal = document.getElementById('service-modal');
+                    const successModal = document.getElementById('success-modal');
+                    
+                    if (!serviceModal.classList.contains('hidden')) {
+                        closeModal();
+                    } else if (!successModal.classList.contains('hidden')) {
+                        closeSuccessModal();
+                    }
+                }
+            });
+
+            // Make sure WhatsApp button works (already in HTML)
+            console.log('%c[ANX Serviços] Site inicializado com sucesso. Pronto para uso.', 'color:#64748b');
+        }
+
+        // Boot
+        window.onload = initializeSite;
+    </script>
+</body>
+</html>
